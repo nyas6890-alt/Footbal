@@ -63,19 +63,35 @@ export function buildStadium(scene) {
   group.add(goal);
 
   // Stadium bowl tiers.
-  const standMat = [mat(0x263e55),mat(0x334d65),mat(0x1b3045)];
-  for (let side of [-1,1]) {
-    for(let tier=0;tier<3;tier++) {
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(86,5.5,112),standMat[tier]);
-      stand.position.set(side*48,7+tier*5,0);
-      stand.castShadow=true; stand.receiveShadow=true; group.add(stand);
-      const fascia = new THREE.Mesh(
-  new THREE.BoxGeometry(23,0.45,113),
-  mat(0x10283b)
-);
-fascia.position.set(side*49,4.2+tier*5,0);
-    }
+  // Stadium bowl tiers.
+const standMat = [
+  mat(0x263e55),
+  mat(0x334d65),
+  mat(0x1b3045)
+];
+
+for (let side of [-1, 1]) {
+  for (let tier = 0; tier < 3; tier++) {
+
+    const stand = new THREE.Mesh(
+      new THREE.BoxGeometry(22, 5.5, 112),
+      standMat[tier]
+    );
+
+    stand.position.set(side * 49, 7 + tier * 5, 0);
+    stand.castShadow = true;
+    stand.receiveShadow = true;
+    group.add(stand);
+
+    const fascia = new THREE.Mesh(
+      new THREE.BoxGeometry(23, 0.45, 113),
+      mat(0x10283b)
+    );
+
+    fascia.position.set(side * 49, 4.2 + tier * 5, 0);
+    group.add(fascia);
   }
+}
   // End stands, framing the pitch.
   for (let end of [-1,1]) {
     for(let tier=0;tier<3;tier++) {
