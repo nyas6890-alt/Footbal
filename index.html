@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#071b2b">
+  <title>قهرمانان اعشار</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <header class="hud">
+      <div class="brand">قهرمانان اعشار</div>
+      <div class="teacher-logo">آموزگار یاسمین نعیماوی</div>
+      <div id="player-label" class="player-label"></div>
+    </header>
+
+    <section id="start-screen" class="overlay">
+      <div class="panel">
+        <div class="ball-mark">⚽</div>
+        <p class="eyebrow">بازی آموزشی فوتبال سه‌بعدی</p>
+        <h1>قهرمانان اعشار</h1>
+        <p class="tagline">شوت بزن، فکر کن، گل بزن، قهرمان شو!</p>
+        <label for="student-name">نام دانش‌آموز</label>
+        <input id="student-name" type="text" maxlength="24" placeholder="نامت را وارد کن" autocomplete="given-name">
+        <button id="enter-button" class="primary">ورود به استادیوم</button>
+        <p id="start-error" class="error" aria-live="polite"></p>
+        <div class="sound-row">
+          <span>صدا</span>
+          <button id="sound-toggle" class="toggle" aria-pressed="false">خاموش</button>
+        </div>
+        <p class="hint">برای چرخاندن دید، روی صفحه بکش یا با ماوس حرکت کن.</p>
+      </div>
+    </section>
+
+    <div id="help-panel" class="help-panel hidden">
+      <strong>راهنمای دید</strong>
+      <span>برای نگاه‌کردن اطراف، انگشت یا ماوس را روی صفحه حرکت بده.</span>
+      <button id="hide-help" aria-label="بستن راهنما">×</button>
+    </div>
+
+    <div id="loading" class="loading">در حال آماده‌سازی استادیوم...</div>
+    <div class="crosshair" aria-hidden="true"></div>
+    <div class="bottom-hud">
+      <span>مرحلهٔ آماده‌سازی</span>
+      <span>استادیوم تمرینی</span>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
