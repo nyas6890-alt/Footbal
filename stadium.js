@@ -92,14 +92,26 @@ for (let side of [-1, 1]) {
     group.add(fascia);
   }
 }
-  // End stands, framing the pitch.
-  for (let end of [-1,1]) {
-    for(let tier=0;tier<3;tier++) {
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(72,5.5,16),standMat[tier]);
-      stand.position.set(0,7+tier*5,end*66);
-      group.add(stand);
-    }
+  // End stands, framing the pitch.// End stands - moved farther away from the goal.
+for (let end of [-1, 1]) {
+  for (let tier = 0; tier < 3; tier++) {
+
+    const stand = new THREE.Mesh(
+      new THREE.BoxGeometry(72, 4, 12),
+      standMat[tier]
+    );
+
+    stand.position.set(
+      0,
+      5 + tier * 4,
+      end * 82
+    );
+
+    stand.castShadow = true;
+    stand.receiveShadow = true;
+    group.add(stand);
   }
+}
 
   // Procedural spectator crowd: colorful small capsules/spheres in rows.
   const crowdColors=[0xf4d35e,0xe76f51,0x55a6d9,0xe9edf0,0x73c6a5,0xb38bd4,0xd94f70];
