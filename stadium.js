@@ -62,33 +62,43 @@ export function buildStadium(scene) {
   net.position.set(0,1.22,-55.9); goal.add(net);
   group.add(goal);
 
-  // Stadium bowl tiers.
-  // Stadium bowl tiers.
+
+// Stadium bowl tiers - lower and farther from the pitch.
 const standMat = [
-  mat(0x263e55),
-  mat(0x334d65),
-  mat(0x1b3045)
+  mat(0x526b80),
+  mat(0x405a70),
+  mat(0x334b60)
 ];
 
 for (let side of [-1, 1]) {
   for (let tier = 0; tier < 3; tier++) {
 
     const stand = new THREE.Mesh(
-      new THREE.BoxGeometry(22, 5.5, 112),
+      new THREE.BoxGeometry(12, 3, 112),
       standMat[tier]
     );
 
-    stand.position.set(side * 49, 7 + tier * 5, 0);
+    stand.position.set(
+      side * 62,
+      3 + tier * 3,
+      0
+    );
+
     stand.castShadow = true;
     stand.receiveShadow = true;
     group.add(stand);
 
     const fascia = new THREE.Mesh(
-      new THREE.BoxGeometry(23, 0.45, 113),
-      mat(0x10283b)
+      new THREE.BoxGeometry(12.5, 0.25, 112),
+      mat(0x263e55)
     );
 
-    fascia.position.set(side * 49, 4.2 + tier * 5, 0);
+    fascia.position.set(
+      side * 62,
+      1.5 + tier * 3,
+      0
+    );
+
     group.add(fascia);
   }
 }
