@@ -69,8 +69,11 @@ export function buildStadium(scene) {
       const stand = new THREE.Mesh(new THREE.BoxGeometry(86,5.5,112),standMat[tier]);
       stand.position.set(side*48,7+tier*5,0);
       stand.castShadow=true; stand.receiveShadow=true; group.add(stand);
-      const fascia = new THREE.Mesh(new THREE.BoxGeometry(87,0.45,113),mat(0x10283b));
-      fascia.position.set(side*48,4.2+tier*5,0); group.add(fascia);
+      const fascia = new THREE.Mesh(
+  new THREE.BoxGeometry(23,0.45,113),
+  mat(0x10283b)
+);
+fascia.position.set(side*49,4.2+tier*5,0);
     }
   }
   // End stands, framing the pitch.
